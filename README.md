@@ -30,7 +30,7 @@ Clonar el repositorio en el directorio que queramos y luego seguir estos pasos p
    php artisan key:generate
    ```
 
-3. **Habilitar la API (Requerido en Laravel 11):**
+3. **Ejecutar las migraciones y los seeders:**
    ```bash
    php artisan migrate:fresh --seed
    ```
