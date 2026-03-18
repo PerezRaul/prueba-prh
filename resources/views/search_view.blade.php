@@ -67,7 +67,7 @@
                                     <img src="${last.portada}" class="w-10 h-14 object-cover rounded" onerror="this.style.display='none'">
                                     <div>
                                         <p class="text-sm font-semibold">${last.titulo}</p>
-                                        <p class="text-[10px] text-gray-400">${last.fecha_nov}</p>
+                                        <p class="text-[10px] text-gray-400">${formatCustomDate(last.fecha_nov)}</p>
                                     </div>
                                 </div>
                             `).join('')}
@@ -80,6 +80,22 @@
         } catch (e) {
             container.innerHTML = 'Search error.';
         }
+    }
+
+    function formatCustomDate(dateStr) {
+        if (!dateStr || dateStr.length < 8) return dateStr;
+
+        const year = dateStr.substring(0, 4);
+        const month = dateStr.substring(4, 6);
+        const day = dateStr.substring(6, 8);
+
+        const dateObj = new Date(year, month - 1, day);
+
+        return new Intl.DateTimeFormat('es-ES', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        }).format(dateObj);
     }
 </script>
 </body>
