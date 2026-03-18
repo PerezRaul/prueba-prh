@@ -32,7 +32,7 @@ Clonar el repositorio en el directorio que queramos y luego seguir estos pasos p
 
 3. **Habilitar la API (Requerido en Laravel 11):**
    ```bash
-   php artisan install:api
+   php artisan migrate:fresh --seed
    ```
 
 4. **Ejecutar el servidor:**
