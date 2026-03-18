@@ -1,59 +1,107 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📚 Book Searcher API - Challenge Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este proyecto se utilizará para la búsqueda de libros y autores (junto con sus dos últimos libros ordenados por fecha
+descendiente), construida sobre **Laravel 11**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Tecnologías y principios aplicados
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* **Framework:** Laravel 11 + PHP 8.2
+* **Arquitectura:** Clean Architecture (Separación por capas).
+* **Principios:** SOLID y DRY.
+* **Frontend:** Blade + Tailwind CSS + JS Asíncrono (Fetch API).
+* **Calidad:** Testing automatizado con PHPUnit.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🛠️ Instalación y puesta en Marcha
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Clonar el repositorio en el directorio que queramos y luego seguir estos pasos para ejecutar el proyecto en tu entorno local:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. **Instalar dependencias:**
+   ```bash
+   composer install
+   ```
 
-## Laravel Sponsors
+2. **Configurar el entorno:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+3. **Habilitar la API (Requerido en Laravel 11):**
+   ```bash
+   php artisan install:api
+   ```
 
-### Premium Partners
+4. **Ejecutar el servidor:**
+   ```bash
+   php artisan serve
+   ```
+   > Accede a `http://localhost:8000` para la interfaz visual.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+5. **Ejecutar Tests:**
+   ```bash
+   php artisan test
+   ```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 📂 Estructura de Archivos Generados
 
-## Code of Conduct
+Se ha implementado una estructura desacoplada del framework para cumplir con la **Arquitectura Limpia**:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```text
+app/
+├── Actions/
+│   └── SearchBooksAndAuthorsAction.php   # Lógica de negocio (Caso de Uso)
+├── Domain/
+│   └── Repositories/
+│       └── BookRepositoryInterface.php   # Abstracción de datos (Contrato)
+├── Http/
+│   ├── Controllers/
+│   │   └── SearchController.php          # Orquestador de la petición
+│   └── Requests/
+│       └── SearchRequest.php             # Validación de entrada (Input)
+├── Infrastructure/
+│   └── Repositories/
+│       ├── JsonBookRepository.php        # Implementación de acceso al JSON
+│       └── dataset.json                  # Fuente de datos (Dataset)
+└── Providers/
+    └── RepositoryServiceProvider.php     # Registro de Inyección de Dependencias
+```
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🧠 Decisiones Técnicas Destacadas
 
-## License
+### 1. Búsqueda con Similitud
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+A diferencia de una búsqueda exacta, hemos implementado un algoritmo de similitud. Si el usuario busca "Harry Poter" (
+con una sola 't'), el sistema detecta la coincidencia gracias a similar_text y un umbral de coincidencia del 70%,
+mejorando la experiencia de usuario (UX).
+
+### 2. Inversión de Dependencias (SOLID)
+
+El sistema no depende de un archivo JSON directamente. La lógica de negocio (Action) depende de una Interface. Esto
+permite que, si en el futuro los datos se mueven a una base de datos, solo sea necesario crear una nueva implementación
+del Repositorio sin tocar ni una línea de la lógica de búsqueda.
+
+### 3. Ampliación de Autores
+
+Para cumplir con el requerimiento de los "2 últimos libros", se utiliza la potencia de las Laravel Collections y la
+librería Carbon para parsear las fechas, asegurando una ordenación cronológica descendente real.
+
+### 4. Interfaz Visual
+
+Se ha incluido una vista en Blade que consume la API de forma asíncrona, mostrando las portadas de los libros y tarjetas
+dinámicas.
+
+---
+
+## 🧪 Pruebas Automatizadas
+
+Se han incluido un test de integración en tests/Feature/SearchBookTest.php para validar:
+
+✅ Estructura JSON esperada (arrays separados).
